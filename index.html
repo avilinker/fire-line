@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>קו האש</title>
+<meta name="claude:search" content="Landing page for an original Hebrew mobile shooter game. It shows gameplay screenshots, a large play button, an invite button and short steps for playing together with friends using a room code. Blue and red team colors on a bold blue page, like a game launch page.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--blue:#1f4fd1;--deep:#132f86;--red:#e3412b;--ink:#fff;--soft:#dbe5ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--blue);color:var(--ink);font:17px/1.55 Rubik,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(26px,5vw,60px);padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:auto}
+.btn{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:16px;font-weight:800;font-size:21px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;padding:0 24px}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{padding-top:max(24px,env(safe-area-inset-top,0px))}
+.hero .wrap{display:grid;gap:22px;align-items:center}
+@media(min-width:860px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+h1{font-size:clamp(50px,13vw,92px);line-height:1;margin:0;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.tag{font-size:clamp(19px,4.4vw,24px);line-height:1.35;margin:12px 0 4px;font-weight:600}
+.free{margin:0 0 20px;color:var(--soft)}
+.acts{display:grid;gap:10px;max-width:440px}
+#play{background:var(--red);color:#fff;box-shadow:0 6px 0 #9b2416}
+#invite{background:#fff;color:var(--deep)}
+#copied{font-size:15px;min-height:22px;margin:4px 0 0;color:var(--soft)}
+.shot{position:relative;border-radius:18px;overflow:hidden;border:4px solid #fff;box-shadow:0 18px 40px #0a1a5577;aspect-ratio:844/390;background:var(--deep)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.shot b{position:absolute;inset:auto auto 12px 12px;background:var(--red);border-radius:9px;padding:3px 11px;font-size:15px}
+</style>
+<header class="band hero"><div class="wrap">
+ <div>
+  <h1>קו <span>האש</span></h1>
+  <p class="tag">יריות חמש על חמש על אי פתוח, ישר מהטלפון. בוטים ממלאים מקומות ריקים.</p>
+  <p class="free">בלי הורדה, בלי התקנה, בלי הרשמה. חינם.</p>
+  <div class="acts"><a id="play" class="btn" href="play.html">לשחק עכשיו</a><button id="invite" class="btn" type="button">להזמין חברים</button></div>
+  <p id="copied" role="status"></p>
+ </div>
+ <div class="shot"><img src="img/shot1.jpg" alt="מבט מגוף ראשון עם רובה, בכפר ים־תיכוני" width="844" height="390"><b>צילום מהמשחק</b></div>
+</div></header>
+<style>
+.steps{background:var(--deep)}
+h2{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:0 0 18px}
+.row{display:grid;gap:12px}
+@media(min-width:760px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.row div{background:#ffffff14;border-radius:16px;padding:18px}
+.row b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);font-size:20px;margin-bottom:8px}
+.row p{margin:0}
+.note{margin:16px 0 0;color:var(--soft);font-size:15px}
+</style>
+<section class="band steps"><div class="wrap">
+ <h2>משחקים יחד, בשלושה צעדים</h2>
+ <div class="row">
+  <div><b>1</b><p>אחד מכם פותח את המשחק, כותב שם ולוחץ "פתיחת חדר".</p></div>
+  <div><b>2</b><p>הוא שולח לכולם את ההזמנה. מי שפותח אותה מקבל את קוד החדר מוכן.</p></div>
+  <div><b>3</b><p>עד ארבעה חברים מתחלקים לכחול ולאדום, אחד מול השני. המארח לוחץ "מתחילים".</p></div>
+ </div>
+ <p class="note">הכי טוב כשכולם על Wi‑Fi. לפעמים ברשת סלולרית החיבור לא מצליח.</p>
+</div></section>
+<style>
+.what .wrap{display:grid;gap:22px;align-items:center}
+@media(min-width:860px){.what .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.what ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.what li{display:flex;gap:12px;align-items:baseline;font-size:18px}
+.what li::before{content:"";flex:none;width:12px;height:12px;border-radius:3px;background:var(--red);transform:translateY(-2px)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.duo img{display:block;width:100%;border-radius:14px;border:3px solid #fff}
+</style>
+<section class="band what"><div class="wrap">
+ <div class="duo"><img src="img/shot2.jpg" alt="שדה פתוח עם ג׳יפ אדום וחיילים" width="844" height="390" loading="lazy"><img src="img/shot3.jpg" alt="קרב בין הבתים" width="844" height="390" loading="lazy"></div>
+ <div><h2>מה יש בקרב</h2><ul>
+  <li>חיילים מונפשים שרצים, מכוונים ומחזיקים נשק.</li>
+  <li>אי פתוח שלם: כפרים, גבעות, חופים וג׳יפים לנהיגה.</li>
+  <li>כחול נגד אדום: 25 הפלות, או הכי הרבה אחרי 10 דקות.</li>
+  <li>חוזרים לקרב ארבע שניות אחרי שנופלים, ליד חבר לצוות.</li>
+  <li>רובה סער, תת־מקלע, רובה ציד, צלפים ורימונים.</li>
+  <li>נכנסים לבתים, גם דרך חלון, ועולים לגגות.</li>
+  <li>ירי אוטומטי כשהכוונת על יריב, ושלוש רמות קושי.</li>
+ </ul></div>
+</div></section>
+<style>
+footer{background:var(--deep);text-align:center}
+footer .btn{max-width:440px;margin:0 auto 14px;background:var(--red);color:#fff;box-shadow:0 6px 0 #9b2416}
+footer p{margin:0;color:var(--soft);font-size:15px}
+</style>
+<footer class="band"><a id="play2" class="btn" href="play.html">לשחק עכשיו</a><p>עדיף להחזיק את הטלפון לרוחב. משחק מקורי, נבנה עם Claude.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),inClaude=!!window.claude;
+// inside Claude the game lives in its own artifact
+if(inClaude)for(const a of[$('play'),$('play2')]){a.href='https://claude.ai/artifact/Jsmz2BCLNV5cq8LHhFqd5v';a.target='_blank';a.rel='noopener'}
+const url=location.href.split('#')[0];
+$('invite').onclick=async()=>{const msg='בואו לשחק איתי בקו האש, ישר מהדפדפן:';try{if(!inClaude&&navigator.share){await navigator.share({title:'קו האש',text:msg,url});return}await navigator.clipboard.writeText(msg+' '+url);$('copied').textContent='הקישור הועתק. אפשר להדביק אותו בוואטסאפ.'}catch{$('copied').textContent=url}};
+}
+</script>
+</body></html>
