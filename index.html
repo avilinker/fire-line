@@ -67,15 +67,15 @@ h1{font-size:clamp(64px,15vw,138px);line-height:.95;margin:0;font-weight:900;let
   <div class="badge"><i></i>חינם · בלי הורדה · בלי הרשמה</div>
   <h1>קו האש</h1>
   <p class="tag">קרבות צוותים בתלת־ממד על אי ים־תיכוני, ישר מהדפדפן בטלפון.</p>
-  <p class="free">כחול נגד אדום, דו־קרב או לכידת דגל. משחקים לבד מול בוטים או עם עד ארבעה חברים.</p>
+  <p class="free">כחול נגד אדום, דו־קרב, לכידת דגל או זומבים. משחקים לבד מול בוטים או עם עד ארבעה חברים.</p>
   <div class="acts"><a id="play" class="btn go" href="play.html"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>לשחק עכשיו</a><button id="invite" class="btn ghost" type="button">להזמין חברים</button></div>
   <p id="copied" role="status"></p>
-  <div class="facts"><div><b>3</b>מצבי משחק</div><div><b>5</b>נשקים שונים</div><div><b>8</b>אזורים על האי</div><div><b>11</b>דרגות</div></div>
+  <div class="facts"><div><b>4</b>מצבי משחק</div><div><b>5</b>נשקים שונים</div><div><b>8</b>אזורים על האי</div><div><b>11</b>דרגות</div></div>
  </div>
 </header>
 
 <style>
-.modes .grid{display:grid;gap:16px}@media(min-width:820px){.modes .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.modes .grid{display:grid;gap:16px}@media(min-width:700px){.modes .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.modes .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .mode{position:relative;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
 .mode .pic{aspect-ratio:16/9;overflow:hidden}.mode .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.mode:hover .pic img{transform:scale(1.06)}
 .mode .tx{padding:18px 20px 22px}
@@ -84,11 +84,12 @@ h1{font-size:clamp(64px,15vw,138px);line-height:.95;margin:0;font-weight:900;let
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:13px;font-weight:600;background:#ffffff10;border:1px solid var(--line);border-radius:99px;padding:3px 11px}
 </style>
 <section class="band modes"><div class="wrap">
- <div class="kick">מצבי משחק</div><h2 class="reveal">שלוש דרכים לנצח</h2><p class="lead reveal">בוחרים מצב בתפריט ויוצאים לקרב. במשחק עם חברים, מי שפותח את החדר בוחר.</p>
+ <div class="kick">מצבי משחק</div><h2 class="reveal">ארבע דרכים לשחק</h2><p class="lead reveal">בוחרים מצב בתפריט ויוצאים לקרב. במשחק עם חברים, מי שפותח את החדר בוחר.</p>
  <div class="grid">
   <article class="mode reveal"><div class="pic"><img src="img/jeep.jpg" alt="ג׳יפ צבאי ליד הבסיס" width="1600" height="740" loading="lazy"></div><div class="tx"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l7-7M4 4l16 16M14 4h6v6M20 4l-8 8"/></svg><h3>קבוצה מול קבוצה</h3></div><p>כחול נגד אדום על כל האי, עם ג׳יפים ליד כל בסיס. הצוות שמגיע ראשון ל־25 הפלות מנצח.</p><div class="chips"><span>2 נגד 2</span><span>3 נגד 3</span><span>5 נגד 5</span></div></div></article>
   <article class="mode reveal"><div class="pic"><img src="img/hero.jpg" alt="מבט מגוף ראשון לעבר יריב" width="1600" height="740" loading="lazy" style="object-position:70% 50%"></div><div class="tx"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><h3>דו־קרב</h3></div><p>אחד על אחד בין הבתים של קריית גל. מי שמגיע ראשון ל־10 הפלות, או מוביל אחרי חמש דקות.</p><div class="chips"><span>1 נגד 1</span><span>5 דקות</span></div></div></article>
   <article class="mode reveal"><div class="pic"><img src="img/towers.jpg" alt="בנייני שיכון עם מרפסות ושלט ירוק של שכונת הרקפות" width="1600" height="740" loading="lazy"></div><div class="tx"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-3 4 3 4H5"/></svg><h3>לכידת דגל</h3></div><p>גונבים את הדגל של האויב ומביאים אותו הביתה, כשהדגל שלכם בבסיס. שלושה כיבושים ומנצחים.</p><div class="chips"><span>3 כיבושים</span><span>תוקפים ומגינים</span></div></div></article>
+  <article class="mode reveal"><div class="pic"><img src="img/zombies.jpg" alt="זומבי מגיע דרך חלון של בית" width="1600" height="740" loading="lazy"></div><div class="tx"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 21v-4M16 21v-4M6 10a6 6 0 1112 0v4H6zM9 10h.01M15 10h.01M10 14h4"/></svg><h3>זומבים</h3></div><p>כולם באותו צוות, נגד גלים של זומבים שהולכים ומתחזקים. כמה גלים תשרדו?</p><div class="chips"><span>שיתופי</span><span>גלים בלי סוף</span></div></div></article>
  </div>
 </div></section>
 
@@ -109,6 +110,9 @@ h1{font-size:clamp(64px,15vw,138px);line-height:.95;margin:0;font-weight:900;let
   <div class="f reveal"><svg viewBox="0 0 24 24"><path d="M3 15h18l-2-5h-4l-2-3H8L6 10H3zM6 18a2 2 0 100-4 2 2 0 000 4zM18 18a2 2 0 100-4 2 2 0 000 4z"/></svg><h3>ג׳יפים וטנדרים</h3><p>נוהגים לקרב ויורים תוך כדי נסיעה. לרכבים יש לוחיות רישוי ישראליות, ואפשר גם לפוצץ אותם.</p></div>
   <div class="f reveal"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg><h3>צליל של קרב</h3><p>ירי עם הד שמשתנה לפי המרחק, שריקת כדורים שעוברים לידך, צעדים של אויבים קרובים ודופק כשנפגעים.</p></div>
   <div class="f reveal"><svg viewBox="0 0 24 24"><path d="M5 15l7-4 7 4M5 19l7-4 7 4M12 2l1.8 3.6 4 .6-2.9 2.8.7 4L12 11l-3.6 1.9.7-4L6.2 6.2l4-.6z"/></svg><h3>דרגות וניקוד</h3><p>כל הפלה, פגיעת ראש וניצחון שווים נקודות. מתקדמים מטוראי עד תת־אלוף, ובסוף כל קרב יש סיכום וטבלה.</p></div>
+  <div class="f reveal"><svg viewBox="0 0 24 24"><path d="M20 12a7 7 0 01-10.2 6.2L5 19.5l1.3-4.3A7 7 0 1120 12z"/></svg><h3>צ׳אט, הודעות וקול</h3><p>כותבים לחברים תוך כדי קרב, שולחים "אחריי!" או "אויב כאן" בנגיעה, ומסמנים להם את האויב על המפה. יש גם צ׳אט קולי בניסיון.</p></div>
+  <div class="f reveal"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg><h3>משימות יומיות וסקינים</h3><p>שלוש משימות חדשות כל יום עם נקודות בונוס. מדים ונשקים בצבעים מיוחדים, עד רובה זהב, נפתחים לפי הדרגה.</p></div>
+  <div class="f reveal"><svg viewBox="0 0 24 24"><path d="M4 16l4-4 4 4 8-8M14 8h6v6"/></svg><h3>משתפים ומתחרים</h3><p>בסוף כל קרב יוצרים כרטיס תוצאה ושולחים לוואטסאפ, וטבלת החברים מראה מי הכי מתקדם.</p></div>
   <div class="f reveal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><h3>נוח לאגודל</h3><p>מקל תנועה, גרירה להסתכלות, וירי אוטומטי כשהכוונת על יריב. יש שלוש רמות קושי ושלוש רמות גרפיקה.</p></div>
  </div>
 </div></section>
