@@ -149,7 +149,7 @@ h1{font-size:clamp(44px,12vw,68px);line-height:1;font-weight:800;margin:0;letter
 <script src="lib/GLTFLoader.js"></script>
 <script src="lib/SkeletonUtils.js"></script>
 <script src="lib/RGBELoader.js"></script>
-<script src="lib/peerjs.min.js"></script>
+<script src="lib/peerjs.min.js"></script><script src="stats.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),PI=Math.PI,KEY='fire-line-1',MAPQ=new URLSearchParams(location.search).get('map'),MK=['green','desert','snow','city'],MAPID=MK.includes(MAPQ)?MK.indexOf(MAPQ):(()=>{try{const v=JSON.parse(localStorage.getItem('fire-line-1')||'{}').map|0;return v>=0&&v<4?v:0}catch{return 0}})(),DES=MAPID==1,SNO=MAPID==2,CIT=MAPID==3;
@@ -441,7 +441,7 @@ function land(){for(let k=0;k<400;k++){const a=RR()*6.28,r=Math.sqrt(RR())*205,x
 let dropBase=0,matchSeed=1;
 function deathDrops(v){if(v.dropped)return;v.dropped=true;const q=mul(matchSeed*31+v.i*977),put=(j,dx,dz,k,w)=>{Object.assign(loot[dropBase+v.i*5+j],{on:1,x:v.x+dx,z:v.z+dz,y:groundAt(v.x+dx,v.z+dz,v.y+.5),k,w:w||0,a:q()*6})};put(0,0,0,0,v.w);put(1,.8,.2,1);if(q()<.5)put(2,-.6,.6,2);if(q()<.3)put(3,.1,-.9,3);if(q()<.45)put(4,-.9,-.3,4);lootDirty=true;if(online())NET.sh=null}
 function start(net){
- matchSeed=net?net.seed:Math.random()*1e9|0;MODE=net&&net.md||P.mode||'tdm';TDM=MODE!='br';SZ=MODE=='duel'?1:MODE=='zom'?9:clamp((net&&net.sz)||P.size||5,1,5);if(net)RR=mul(matchSeed);
+ matchSeed=net?net.seed:Math.random()*1e9|0;MODE=net&&net.md||P.mode||'tdm';TDM=MODE!='br';try{window.FLstat&&FLstat('play',{n:P.name,m:MODE,mp:MAPID,on:!!net})}catch{}SZ=MODE=='duel'?1:MODE=='zom'?9:clamp((net&&net.sz)||P.size||5,1,5);if(net)RR=mul(matchSeed);
  T=0;over=false;loot.length=0;lootDirty=true;$('feed').innerHTML='';
  for(const[x,z,y]of spots){if(RR()<.9){const r=RR();r<.5?drop(x,z,y,0,[1,1,2,3,3,4,5,6,6,7][Math.min(9,r/.5*10|0)]):r<.64?drop(x,z,y,1):r<.77?drop(x,z,y,2):r<.88?drop(x,z,y,3):drop(x,z,y,4)}}
  dropBase=loot.length;for(let i=0;i<NB*5;i++)loot.push({on:0});
@@ -759,7 +759,7 @@ const boss=()=>{const l=[...NET.ps].sort((a,b)=>a.presence.t-b.presence.t||(a.pe
 let lobKey='';function lobby(msg){
  const d=$('net'),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
  $('go').hidden=!!NET;if(!NET){lobKey='';const keep=$('nm')?.value;d.replaceChildren(mk('b','','עם חברים דרך האינטרנט'),mk('p','',msg||'עד ארבעה חברים, מתחלקים לכחול ואדום, אחד מול השני. בוטים ממלאים את שאר המקומות. אחד פותח חדר, והאחרים מקלידים את הקוד.'));const n=mk('input');n.id='nm';n.maxLength=12;n.placeholder='השם שלך';n.setAttribute('aria-label','השם שלך');n.value=keep??P.name;n.onchange=n.oninput=()=>{P.name=n.value.trim();save()};
-  const r1=mk('div','r'),r2=mk('div','r'),op=mk('button','','פתיחת חדר'),c=mk('input'),j=mk('button','','הצטרפות');op.id='mk';j.id='jn';c.id='cd';c.maxLength=4;c.inputMode='numeric';c.placeholder='קוד בן 4 ספרות';c.setAttribute('aria-label','קוד החדר');const inv=location.hash.match(/^#(\d{4})$/);if(inv)c.value=inv[1];r1.append(n,op);r2.append(c,j);d.append(r1,r2);op.onclick=()=>enter(String(1000+Math.random()*9000|0),true);j.onclick=()=>{const v=c.value.replace(/\D/g,'');v.length==4?enter(v):c.focus()};return}
+  const r1=mk('div','r'),r2=mk('div','r'),op=mk('button','','פתיחת חדר'),c=mk('input'),j=mk('button','','הצטרפות');op.id='mk';j.id='jn';c.id='cd';c.maxLength=4;c.inputMode='numeric';c.placeholder='קוד בן 4 ספרות';c.setAttribute('aria-label','קוד החדר');const inv=location.hash.match(/^#(\d{4})$/);if(inv)c.value=inv[1];r1.append(n,op);r2.append(c,j);const pv=mk('div','','השם והמשחקים שלך נשמרים ברשימת השחקנים של קו האש.');pv.style.cssText='font-size:11px;opacity:.6;margin-top:6px';d.append(r1,r2,pv);op.onclick=()=>enter(String(1000+Math.random()*9000|0),true);j.onclick=()=>{const v=c.value.replace(/\D/g,'');v.length==4?enter(v):c.focus()};return}
  if(NET.wait){lobKey='';d.replaceChildren(mk('b','','מתחבר…'));return}
  const ps=[...NET.ps].sort((a,b)=>a.presence.t-b.presence.t),b=NET.ps.length&&boss(),mine=b&&b.peer==NET.id,busy=ps.some(p=>p.presence.h),key=JSON.stringify([ps.map(p=>[p.peer,p.presence.n]),mine,busy,NET.off,live]);if(key==lobKey&&d.querySelector('.code'))return;lobKey=key;
  const u=mk('ul');ps.slice(0,8).forEach(p=>u.append(mk('li','',String(p.presence.n||'שחקן').slice(0,14)+(p.peer==NET.id?' (אתה)':'')+(b&&p.peer==b.peer?' · מארח':''))));
