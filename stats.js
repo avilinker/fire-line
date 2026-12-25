@@ -1,8 +1,9 @@
-// קו האש: סטטיסטיקה. אחרי שיש קוד GoatCounter וכתובת של Google Sheets, ממלאים אותם כאן.
-(()=>{const GC='',SHEET='';
+// קו האש: התראות על כניסות ומשחקים (ntfy.sh)
+(()=>{const TOPIC='fireline-4abe34b550';
 const ua=navigator.userAgent,dev=/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'מחשב';
-const gc=(p,t,ev)=>{if(!GC)return;const i=new Image();i.src=`https://${GC}.goatcounter.com/count?p=${encodeURIComponent(p)}&t=${encodeURIComponent(t)}${ev?'&e=true':''}&r=${encodeURIComponent(document.referrer)}&s=${screen.width},${screen.height}&rnd=${Math.random()}`};
-window.FLstat=(type,d={})=>{try{if(type=='visit'){gc(location.pathname.endsWith('play.html')?'/play':'/','כניסה',0);return}
- gc('משחק-'+(d.m||''),'התחיל משחק',1);
- if(SHEET)fetch(SHEET+'?'+new URLSearchParams({n:String(d.n||'').slice(0,20),m:d.m||'',mp:d.mp??'',dev,on:d.on?1:0}),{mode:'no-cors'}).catch(()=>{})}catch{}};
+const MODES={tdm:'קבוצה מול קבוצה',duel:'דו־קרב',ctf:'לכידת דגל',br:'האחרון באי',zom:'זומבים'},MAPS=['האי הירוק','אי המדבר','אי השלג','העיר הגדולה'];
+const from=()=>{const r=document.referrer;if(!r)return'';if(/whatsapp/i.test(r))return' · מוואטסאפ';try{const h=new URL(r).host;return h==location.host?'':' · מ־'+h}catch{return''}};
+const send=(title,msg,pr)=>{try{fetch('https://ntfy.sh/'+TOPIC+'?'+new URLSearchParams({title,priority:pr,tags:pr>2?'video_game':'eyes'}),{method:'POST',body:msg,keepalive:true}).catch(()=>{})}catch{}};
+window.FLstat=(type,d={})=>{if(type=='visit'){if(!location.pathname.endsWith('play.html')&&!sessionStorage.getItem('flv')){sessionStorage.setItem('flv',1);send('מישהו נכנס לדף',dev+from(),1)}return}
+ const n=String(d.n||'').trim().slice(0,20)||'שחקן בלי שם';send(n+' התחיל משחק',[MODES[d.m]||d.m,MAPS[d.mp]||'',dev,d.on?'עם חברים':'לבד'].filter(Boolean).join(' · '),3)};
 FLstat('visit')})();
