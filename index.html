@@ -1,99 +1,214 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
-<title>קו האש</title>
-<meta name="claude:search" content="Landing page for an original Hebrew mobile shooter game. It shows gameplay screenshots, a large play button, an invite button and short steps for playing together with friends using a room code. Blue and red team colors on a bold blue page, like a game launch page.">
+<title>קו האש · קרבות צוותים על אי פתוח</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap">
+<meta name="description" content="משחק יריות בתלת־ממד שרץ ישר מהדפדפן בטלפון. כחול נגד אדום על אי ים־תיכוני, שלושה מצבי משחק, עד ארבעה חברים. חינם, בלי הורדה ובלי הרשמה.">
+<meta name="theme-color" content="#0b1014">
+<meta property="og:type" content="website">
+<meta property="og:title" content="קו האש · קרבות צוותים על אי פתוח">
+<meta property="og:description" content="יריות בתלת־ממד ישר מהדפדפן. כחול נגד אדום, דו־קרב ולכידת דגל, עד ארבעה חברים. חינם.">
+<meta property="og:image" content="https://avilinker.github.io/fire-line/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://avilinker.github.io/fire-line/">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://avilinker.github.io/fire-line/img/og.jpg">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="claude:search" content="Landing page for an original Hebrew mobile 3D team shooter game played in the browser. Cinematic dark hero with a gameplay screenshot, play and invite buttons, three game mode cards, feature grid, screenshot gallery, steps for playing with friends, rank ladder and FAQ.">
 <style>
-:root{color-scheme:dark;--blue:#1f4fd1;--deep:#132f86;--red:#e3412b;--ink:#fff;--soft:#dbe5ff}
+@font-face{font-family:Rubik;src:url(fonts/rubik.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--bg:#0b1014;--bg2:#111a20;--card:#152029;--line:#ffffff1a;--y:#ffd23c;--y2:#f5b42a;--blue:#2f6dff;--red:#e3412b;--soft:#b8c4cc}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--blue);color:var(--ink);font:17px/1.55 Rubik,Arial,sans-serif;overflow-x:clip}
-a{color:inherit}
-.band{padding-block:clamp(26px,5vw,60px);padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1120px;margin:auto}
-.btn{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:16px;font-weight:800;font-size:21px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;padding:0 24px}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#fff;font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.band{padding-block:clamp(44px,7vw,96px);padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:auto}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--y);margin-bottom:10px}
+.kick::before{content:"";width:22px;height:2px;background:var(--y)}
+h2{font-size:clamp(30px,5.4vw,48px);line-height:1.1;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
+.lead{color:var(--soft);font-size:clamp(17px,2.2vw,19px);max-width:620px;margin:0 0 30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border-radius:16px;font-weight:800;font-size:20px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;padding:0 28px;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn svg{width:22px;height:22px;fill:currentColor}
+.go{background:linear-gradient(180deg,#ffe066,var(--y2));color:#241d08;box-shadow:0 12px 34px #f5b42a45,inset 0 -3px 0 #0002;position:relative;overflow:hidden}
+.go::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(90deg,#fff0,#fff9,#fff0);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%,62%{left:-50%}100%{left:130%}}
+.ghost{background:#ffffff14;color:#fff;border:1.5px solid #ffffff38;backdrop-filter:blur(8px)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
+
 <style>
-.hero{padding-top:max(24px,env(safe-area-inset-top,0px))}
-.hero .wrap{display:grid;gap:22px;align-items:center}
-@media(min-width:860px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-h1{font-size:clamp(50px,13vw,92px);line-height:1;margin:0;font-weight:800;letter-spacing:-.01em}
-h1 span{color:var(--red)}
-.tag{font-size:clamp(19px,4.4vw,24px);line-height:1.35;margin:12px 0 4px;font-weight:600}
-.free{margin:0 0 20px;color:var(--soft)}
-.acts{display:grid;gap:10px;max-width:440px}
-#play{background:var(--red);color:#fff;box-shadow:0 6px 0 #9b2416}
-#invite{background:#fff;color:var(--deep)}
-#copied{font-size:15px;min-height:22px;margin:4px 0 0;color:var(--soft)}
-.shot{position:relative;border-radius:18px;overflow:hidden;border:4px solid #fff;box-shadow:0 18px 40px #0a1a5577;aspect-ratio:844/390;background:var(--deep)}
-.shot img{display:block;width:100%;height:100%;object-fit:cover}
-.shot b{position:absolute;inset:auto auto 12px 12px;background:var(--red);border-radius:9px;padding:3px 11px;font-size:15px}
+.nav{position:absolute;top:0;inset-inline:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top,0px)) max(5vw,18px) 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.logo{width:34px;height:34px;fill:none;stroke:var(--y);stroke-width:3.2}.logo .d{fill:var(--red);stroke:none}
+.nav a.sm{font-size:15px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:11px;background:#ffffff14;border:1px solid #ffffff26}
+.hero{position:relative;min-height:min(100svh,860px);display:flex;align-items:flex-end;padding-top:110px;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.06) translateX(0)}to{transform:scale(1.14) translateX(-2.5%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg) 2%,#0b1014cc 34%,#0b101433 70%,#0b101499),linear-gradient(270deg,#0b1014d9,#0b101400 70%)}
+.hero .wrap{width:100%}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#ffd23c1f;border:1px solid #ffd23c66;color:var(--y);border-radius:99px;padding:5px 13px;font-size:14px;font-weight:700;margin-bottom:16px}
+.badge i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(64px,15vw,138px);line-height:.95;margin:0;font-weight:900;letter-spacing:-.02em;background:linear-gradient(180deg,#fff 40%,#ffd98a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 26px #000a)}
+.tag{font-size:clamp(20px,3.6vw,28px);line-height:1.35;margin:14px 0 8px;font-weight:600;max-width:620px}
+.free{color:var(--soft);margin:0 0 26px;font-size:16px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}.acts .btn{flex:1 1 220px;max-width:300px}
+#copied{font-size:15px;min-height:24px;margin:10px 0 0;color:var(--y)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+.facts b{display:block;color:#fff;font-size:24px;font-weight:800;line-height:1.1}
 </style>
-<header class="band hero"><div class="wrap">
- <div>
-  <h1>קו <span>האש</span></h1>
-  <p class="tag">יריות חמש על חמש על אי פתוח, ישר מהטלפון. בוטים ממלאים מקומות ריקים.</p>
-  <p class="free">בלי הורדה, בלי התקנה, בלי הרשמה. חינם.</p>
-  <div class="acts"><a id="play" class="btn" href="play.html">לשחק עכשיו</a><button id="invite" class="btn" type="button">להזמין חברים</button></div>
+<nav class="nav"><a class="brand" href="#top"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 2v13M24 33v13M2 24h13M33 24h13"/><circle class="d" cx="24" cy="24" r="3.4"/></svg>קו האש</a><a class="sm" href="#friends">משחק עם חברים</a></nav>
+<header class="band hero" id="top"><img src="img/soldiers.jpg" alt="שלושה חיילים במדי הסוואה מתקדמים בשדה ליד הים" width="1600" height="740" fetchpriority="high" style="object-position:62% 50%">
+ <div class="wrap">
+  <div class="badge"><i></i>חינם · בלי הורדה · בלי הרשמה</div>
+  <h1>קו האש</h1>
+  <p class="tag">קרבות צוותים בתלת־ממד על אי ים־תיכוני, ישר מהדפדפן בטלפון.</p>
+  <p class="free">כחול נגד אדום, דו־קרב או לכידת דגל. משחקים לבד מול בוטים או עם עד ארבעה חברים.</p>
+  <div class="acts"><a id="play" class="btn go" href="play.html"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>לשחק עכשיו</a><button id="invite" class="btn ghost" type="button">להזמין חברים</button></div>
   <p id="copied" role="status"></p>
+  <div class="facts"><div><b>3</b>מצבי משחק</div><div><b>5</b>נשקים שונים</div><div><b>8</b>אזורים על האי</div><div><b>11</b>דרגות</div></div>
  </div>
- <div class="shot"><img src="img/shot1.jpg" alt="מבט מגוף ראשון עם רובה, בכפר ים־תיכוני" width="844" height="390"><b>צילום מהמשחק</b></div>
-</div></header>
+</header>
+
 <style>
-.steps{background:var(--deep)}
-h2{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:0 0 18px}
-.row{display:grid;gap:12px}
-@media(min-width:760px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.row div{background:#ffffff14;border-radius:16px;padding:18px}
-.row b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);font-size:20px;margin-bottom:8px}
-.row p{margin:0}
-.note{margin:16px 0 0;color:var(--soft);font-size:15px}
+.modes .grid{display:grid;gap:16px}@media(min-width:820px){.modes .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mode{position:relative;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.mode .pic{aspect-ratio:16/9;overflow:hidden}.mode .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.mode:hover .pic img{transform:scale(1.06)}
+.mode .tx{padding:18px 20px 22px}
+.mode .ic{display:flex;align-items:center;gap:10px;margin-bottom:6px}.mode .ic svg{width:30px;height:30px;stroke:var(--y);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mode h3{margin:0;font-size:23px}.mode p{margin:0 0 12px;color:var(--soft);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:13px;font-weight:600;background:#ffffff10;border:1px solid var(--line);border-radius:99px;padding:3px 11px}
 </style>
-<section class="band steps"><div class="wrap">
- <h2>משחקים יחד, בשלושה צעדים</h2>
+<section class="band modes"><div class="wrap">
+ <div class="kick">מצבי משחק</div><h2 class="reveal">שלוש דרכים לנצח</h2><p class="lead reveal">בוחרים מצב בתפריט ויוצאים לקרב. במשחק עם חברים, מי שפותח את החדר בוחר.</p>
+ <div class="grid">
+  <article class="mode reveal"><div class="pic"><img src="img/jeep.jpg" alt="ג׳יפ צבאי ליד הבסיס" width="1600" height="740" loading="lazy"></div><div class="tx"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l7-7M4 4l16 16M14 4h6v6M20 4l-8 8"/></svg><h3>קבוצה מול קבוצה</h3></div><p>כחול נגד אדום על כל האי, עם ג׳יפים ליד כל בסיס. הצוות שמגיע ראשון ל־25 הפלות מנצח.</p><div class="chips"><span>2 נגד 2</span><span>3 נגד 3</span><span>5 נגד 5</span></div></div></article>
+  <article class="mode reveal"><div class="pic"><img src="img/hero.jpg" alt="מבט מגוף ראשון לעבר יריב" width="1600" height="740" loading="lazy" style="object-position:70% 50%"></div><div class="tx"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><h3>דו־קרב</h3></div><p>אחד על אחד בין הבתים של קריית גל. מי שמגיע ראשון ל־10 הפלות, או מוביל אחרי חמש דקות.</p><div class="chips"><span>1 נגד 1</span><span>5 דקות</span></div></div></article>
+  <article class="mode reveal"><div class="pic"><img src="img/towers.jpg" alt="בנייני שיכון עם מרפסות ושלט ירוק של שכונת הרקפות" width="1600" height="740" loading="lazy"></div><div class="tx"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-3 4 3 4H5"/></svg><h3>לכידת דגל</h3></div><p>גונבים את הדגל של האויב ומביאים אותו הביתה, כשהדגל שלכם בבסיס. שלושה כיבושים ומנצחים.</p><div class="chips"><span>3 כיבושים</span><span>תוקפים ומגינים</span></div></div></article>
+ </div>
+</div></section>
+
+<style>
+.feat{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.fg{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.f{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.f svg{width:36px;height:36px;stroke:var(--y);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+.f h3{margin:0 0 4px;font-size:19px}.f p{margin:0;color:var(--soft);font-size:15.5px}
+</style>
+<section class="band feat"><div class="wrap">
+ <div class="kick">מה יש בפנים</div><h2 class="reveal">נבנה כדי להרגיש כמו קרב אמיתי</h2><p class="lead reveal">כל ירייה, כל רחוב וכל שלט על האי עוצבו בשביל משחק בטלפון, בלי להתקין כלום.</p>
+ <div class="fg">
+  <div class="f reveal"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M8 21l1-7-3-2 2-4h8l2 4-3 2 1 7"/></svg><h3>חיילים מונפשים</h3><p>מדי הסוואה, קסדה, אפוד ותרמיל. החיילים רצים, מכוונים ומחזיקים את הנשק בשתי ידיים.</p></div>
+  <div class="f reveal"><svg viewBox="0 0 24 24"><path d="M3 12h13l3-3h2v6h-2l-3-3M7 12v4h3l1-4"/></svg><h3>חמישה נשקים</h3><p>אקדח, תת־מקלע, רובה ציד, רובה סער ורובה צלפים. לכל אחד יש דגם, צליל ורתיעה משלו, ויש גם רימונים.</p></div>
+  <div class="f reveal"><svg viewBox="0 0 24 24"><path d="M3 20l6-9 4 5 3-4 5 8z"/><circle cx="17" cy="6" r="2"/></svg><h3>אי פתוח</h3><p>כפרים, גבעות, חופים, כבישים ועמודי חשמל. שמונה אזורים עם שמות בעברית ושלטים בכניסה.</p></div>
+  <div class="f reveal"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6M8 11h2M14 11h2"/></svg><h3>נכנסים לכל בית</h3><p>דרך הדלת או מהחלון. עולים לגגות, ובבנייני השיכון גם במדרגות החוץ לקומות ולמרפסות.</p></div>
+  <div class="f reveal"><svg viewBox="0 0 24 24"><path d="M3 15h18l-2-5h-4l-2-3H8L6 10H3zM6 18a2 2 0 100-4 2 2 0 000 4zM18 18a2 2 0 100-4 2 2 0 000 4z"/></svg><h3>ג׳יפים וטנדרים</h3><p>נוהגים לקרב ויורים תוך כדי נסיעה. לרכבים יש לוחיות רישוי ישראליות, ואפשר גם לפוצץ אותם.</p></div>
+  <div class="f reveal"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg><h3>צליל של קרב</h3><p>ירי עם הד שמשתנה לפי המרחק, שריקת כדורים שעוברים לידך, צעדים של אויבים קרובים ודופק כשנפגעים.</p></div>
+  <div class="f reveal"><svg viewBox="0 0 24 24"><path d="M5 15l7-4 7 4M5 19l7-4 7 4M12 2l1.8 3.6 4 .6-2.9 2.8.7 4L12 11l-3.6 1.9.7-4L6.2 6.2l4-.6z"/></svg><h3>דרגות וניקוד</h3><p>כל הפלה, פגיעת ראש וניצחון שווים נקודות. מתקדמים מטוראי עד תת־אלוף, ובסוף כל קרב יש סיכום וטבלה.</p></div>
+  <div class="f reveal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><h3>נוח לאגודל</h3><p>מקל תנועה, גרירה להסתכלות, וירי אוטומטי כשהכוונת על יריב. יש שלוש רמות קושי ושלוש רמות גרפיקה.</p></div>
+ </div>
+</div></section>
+
+<style>
+.gal{overflow:hidden}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 min(86%,640px);margin:0;scroll-snap-align:center;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);position:relative}
+.strip img{width:100%;height:auto;aspect-ratio:1600/740;object-fit:cover}
+.strip figcaption{position:absolute;bottom:10px;right:10px;background:#0b1014d0;backdrop-filter:blur(6px);border-radius:10px;padding:4px 12px;font-size:14px;font-weight:600}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:8px;height:8px;border-radius:4px;background:#ffffff33;transition:width .3s,background .3s}.dots i.on{width:22px;background:var(--y)}
+</style>
+<section class="band gal"><div class="wrap">
+ <div class="kick">צילומים מהמשחק</div><h2 class="reveal">ככה זה נראה בטלפון</h2>
+ <div class="strip" id="strip">
+  <figure><img src="img/hero.jpg" alt="מבט מגוף ראשון עם כוונת ומפה קטנה" width="1600" height="740" loading="lazy"><figcaption>מבט מגוף ראשון</figcaption></figure>
+  <figure><img src="img/island.jpg" alt="מבט מלמעלה על האי עם כבישים, כפרים ובניינים" width="1600" height="740" loading="lazy"><figcaption>האי מלמעלה</figcaption></figure>
+  <figure><img src="img/towers.jpg" alt="בנייני שיכון בשכונת הרקפות" width="1600" height="740" loading="lazy"><figcaption>שכונת הרקפות</figcaption></figure>
+  <figure><img src="img/jeep.jpg" alt="ג׳יפ צבאי בשדה ליד כביש" width="1600" height="740" loading="lazy"><figcaption>ג׳יפ ליד הבסיס</figcaption></figure>
+  <figure><img src="img/soldiers.jpg" alt="חיילים במדי הסוואה" width="1600" height="740" loading="lazy"><figcaption>הצוות שלך</figcaption></figure>
+  <figure><img src="img/menu.jpg" alt="תפריט המשחק עם בחירת מצב ודרגה" width="1600" height="740" loading="lazy"><figcaption>התפריט</figcaption></figure>
+ </div>
+ <div class="dots" id="dots"></div>
+</div></section>
+
+<style>
+.steps{background:var(--bg2)}
+.row{display:grid;gap:14px}@media(min-width:780px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px 20px}
+.st b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:13px;background:linear-gradient(180deg,#ffe066,var(--y2));color:#241d08;font-size:21px;font-weight:900;margin-bottom:10px}
+.st h3{margin:0 0 4px;font-size:19px}.st p{margin:0;color:var(--soft);font-size:15.5px}
+.note{margin:18px 0 0;color:var(--soft);font-size:15px;display:flex;gap:8px;align-items:flex-start}.note svg{flex:none;width:20px;height:20px;stroke:var(--y);fill:none;stroke-width:2;margin-top:2px}
+</style>
+<section class="band steps" id="friends"><div class="wrap">
+ <div class="kick">עם חברים</div><h2 class="reveal">אחד פותח חדר, כולם בפנים</h2><p class="lead reveal">אין חשבונות ואין הורדות. כל אחד פותח את הקישור בטלפון שלו.</p>
  <div class="row">
-  <div><b>1</b><p>אחד מכם פותח את המשחק, כותב שם ולוחץ "פתיחת חדר".</p></div>
-  <div><b>2</b><p>הוא שולח לכולם את ההזמנה. מי שפותח אותה מקבל את קוד החדר מוכן.</p></div>
-  <div><b>3</b><p>עד ארבעה חברים מתחלקים לכחול ולאדום, אחד מול השני. המארח לוחץ "מתחילים".</p></div>
+  <div class="st reveal"><b>1</b><h3>פותחים חדר</h3><p>אחד מכם נכנס למשחק, כותב שם, בוחר מצב ולוחץ "פתיחת חדר".</p></div>
+  <div class="st reveal"><b>2</b><h3>שולחים הזמנה</h3><p>לוחצים "שליחת הזמנה לחברים". מי שפותח את הקישור מקבל את קוד החדר מוכן.</p></div>
+  <div class="st reveal"><b>3</b><h3>יוצאים לקרב</h3><p>עד ארבעה חברים מתחלקים לכחול ולאדום, ובוטים ממלאים את שאר המקומות. המארח לוחץ "מתחילים".</p></div>
  </div>
- <p class="note">הכי טוב כשכולם על Wi‑Fi. לפעמים ברשת סלולרית החיבור לא מצליח.</p>
+ <p class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>הכי טוב כשכולם על Wi‑Fi. לפעמים ברשת סלולרית החיבור בין הטלפונים לא מצליח.</p>
 </div></section>
+
 <style>
-.what .wrap{display:grid;gap:22px;align-items:center}
-@media(min-width:860px){.what .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
-.what ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.what li{display:flex;gap:12px;align-items:baseline;font-size:18px}
-.what li::before{content:"";flex:none;width:12px;height:12px;border-radius:3px;background:var(--red);transform:translateY(-2px)}
-.duo{display:grid;grid-template-columns:1fr;gap:14px}
-.duo img{display:block;width:100%;height:auto;aspect-ratio:844/390;object-fit:cover;border-radius:14px;border:3px solid #fff}
+.ranks .lad{display:flex;gap:10px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}.ranks .lad::-webkit-scrollbar{display:none}
+.rk{flex:0 0 112px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center}
+.rk svg{width:38px;height:38px;fill:none;stroke:var(--y);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.rk svg .s{fill:var(--y);stroke:none}
+.rk b{display:block;font-size:15px;margin-top:4px}.rk span{font-size:12px;color:var(--soft)}
 </style>
-<section class="band what"><div class="wrap">
- <div class="duo"><img src="img/shot2.jpg" alt="שדה פתוח עם ג׳יפ אדום וחיילים" width="844" height="390" loading="lazy"><img src="img/shot3.jpg" alt="קרב בין הבתים" width="844" height="390" loading="lazy"></div>
- <div><h2>מה יש בקרב</h2><ul>
-  <li>חיילים מונפשים שרצים, מכוונים ומחזיקים נשק.</li>
-  <li>אי פתוח שלם: כפרים, גבעות, חופים וג׳יפים לנהיגה.</li>
-  <li>שלושה מצבים: קבוצה מול קבוצה (2, 3 או 5 בכל צד), דו־קרב אחד על אחד, ולכידת דגל.</li>
-  <li>חוזרים לקרב ארבע שניות אחרי שנופלים, ליד חבר לצוות.</li>
-  <li>רובה סער, תת־מקלע, רובה ציד, צלפים ורימונים.</li>
-  <li>נכנסים לבתים, גם דרך חלון, ועולים לגגות.</li>
-  <li>ירי אוטומטי כשהכוונת על יריב, ושלוש רמות קושי.</li>
- </ul></div>
+<section class="band ranks"><div class="wrap">
+ <div class="kick">התקדמות</div><h2 class="reveal">מטוראי עד תת־אלוף</h2><p class="lead reveal">כל הפלה שווה 50 נקודות, פגיעת ראש מוסיפה 15, וכיבוש דגל שווה 150. ניצחון נותן עוד 200.</p>
+ <div class="lad" id="lad"></div>
 </div></section>
+
 <style>
-footer{background:var(--deep);text-align:center}
-footer .btn{max-width:440px;margin:0 auto 14px;background:var(--red);color:#fff;box-shadow:0 6px 0 #9b2416}
-footer p{margin:0;color:var(--soft);font-size:15px}
+.faq{background:var(--bg2)}.qa{max-width:820px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;padding:0 20px}
+summary{cursor:pointer;list-style:none;padding:17px 0;font-weight:700;font-size:17.5px;display:flex;justify-content:space-between;gap:14px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--y);font-size:24px;line-height:1;transition:transform .2s}details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 18px;color:var(--soft)}
 </style>
-<footer class="band"><a id="play2" class="btn" href="play.html">לשחק עכשיו</a><p>עדיף להחזיק את הטלפון לרוחב. משחק מקורי, נבנה עם Claude.</p></footer>
+<section class="band faq"><div class="wrap qa">
+ <div class="kick">שאלות</div><h2 class="reveal">כדאי לדעת</h2>
+ <details><summary>צריך להוריד משהו?</summary><p>לא. המשחק רץ בדפדפן, בספארי באייפון או בכרום באנדרואיד. אפשר להוסיף אותו למסך הבית, ואז הוא נפתח כמו אפליקציה, על כל המסך.</p></details>
+ <details><summary>זה עולה כסף?</summary><p>לא. המשחק חינם, ואין בו פרסומות או רכישות.</p></details>
+ <details><summary>אפשר לשחק לבד?</summary><p>כן. בוטים ממלאים את הצוותים, ויש שלוש רמות קושי בהגדרות.</p></details>
+ <details><summary>כמה חברים יכולים לשחק יחד?</summary><p>עד ארבעה אנשים בחדר. הם מתחלקים לכחול ולאדום, ובוטים משלימים את שאר המקומות.</p></details>
+ <details><summary>המשחק נתקע או איטי. מה עושים?</summary><p>בהגדרות אפשר לבחור גרפיקה "מהירה". אם עדיין יש בעיה, כדאי לסגור לשוניות אחרות בדפדפן. המשחק גם מוריד את האיכות לבד כשהטלפון מתקשה.</p></details>
+ <details><summary>איך מחזיקים את הטלפון?</summary><p>לרוחב. האגודל השמאלי מזיז את החייל, והימני גורר כדי להסתכל ולוחץ על הכפתורים.</p></details>
+</div></section>
+
+<style>
+.cta{position:relative;overflow:hidden;text-align:center;isolation:isolate}
+.cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.45}
+.cta::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#0b101488,var(--bg) 75%)}
+.cta h2{font-size:clamp(34px,7vw,64px)}.cta .btn{min-width:min(100%,320px)}
+footer{padding:26px 18px max(26px,env(safe-area-inset-bottom,0px));text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer p{margin:4px 0}
+</style>
+<section class="band cta"><img src="img/island.jpg" alt="" width="1600" height="740" loading="lazy"><div class="wrap">
+ <h2 class="reveal">הקרב כבר מתחיל</h2><p class="lead reveal" style="margin-inline:auto">פותחים, בוחרים מצב, ויוצאים. זה לוקח עשר שניות.</p>
+ <a id="play2" class="btn go" href="play.html"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>לשחק עכשיו</a>
+</div></section>
+<footer><p>קו האש · גרסה 2.0 · משחק מקורי שנבנה עם Claude</p><p>עדיף להחזיק את הטלפון לרוחב.</p></footer>
+
 <script>
 {
 const $=i=>document.getElementById(i),inClaude=!!window.claude;
-// inside Claude the game lives in its own artifact
 if(inClaude)for(const a of[$('play'),$('play2')]){a.href='https://claude.ai/artifact/Jsmz2BCLNV5cq8LHhFqd5v';a.target='_blank';a.rel='noopener'}
 const url=location.href.split('#')[0];
 $('invite').onclick=async()=>{const msg='בואו לשחק איתי בקו האש, ישר מהדפדפן:';try{if(!inClaude&&navigator.share){await navigator.share({title:'קו האש',text:msg,url});return}await navigator.clipboard.writeText(msg+' '+url);$('copied').textContent='הקישור הועתק. אפשר להדביק אותו בוואטסאפ.'}catch{$('copied').textContent=url}};
+// reveal on scroll
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io?io.observe(el):el.classList.add('in')});
+// gallery dots
+const st=$('strip'),fs=[...st.children],dots=$('dots');fs.forEach(()=>dots.append(document.createElement('i')));
+const mark=()=>{const c=st.scrollLeft,w=st.scrollWidth-st.clientWidth,k=w?Math.round(Math.abs(c)/w*(fs.length-1)):0;[...dots.children].forEach((d,i)=>d.classList.toggle('on',i==k))};st.addEventListener('scroll',mark,{passive:true});mark();
+// rank ladder, the same ranks as in the game
+const R=[[0,'טוראי'],[300,'רב״ט'],[800,'סמל'],[1600,'סמל ראשון'],[3000,'רב״ס'],[5000,'סגן'],[8000,'סרן'],[12000,'רב סרן'],[18000,'סגן אלוף'],[26000,'אלוף משנה'],[40000,'תת־אלוף']];
+$('lad').innerHTML=R.map(([x,n],i)=>`<div class="rk"><svg viewBox="0 0 24 24">${Array.from({length:Math.min(4,i%5+1)},(_,k)=>`<path d="M5 ${15-k*4}l7-4 7 4"/>`).join('')}${i>=5?'<path class="s" d="M12 2l1.6 3.3 3.6.5-2.6 2.5.6 3.6L12 10.2 8.8 11.9l.6-3.6L6.8 5.8l3.6-.5z"/>':''}</svg><b>${n}</b><span>${x.toLocaleString('he')} נק״ן</span></div>`).join('');
 }
 </script>
 </body></html>
