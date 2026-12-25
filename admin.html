@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>קו האש · ניהול</title><meta name="theme-color" content="#0b1014">
+<style>
+@font-face{font-family:R;src:url(fonts/rubik.woff2)}
+:root{--bg:#0b1014;--card:#141b21;--line:#24303a;--soft:#93a1ad;--gold:#f6c544}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef2f5;font-family:R,system-ui,sans-serif;padding:max(18px,env(safe-area-inset-top)) 16px 40px}
+h1{font-size:26px;margin:4px 0 2px;display:flex;align-items:center;gap:10px}h1 svg{width:28px}
+.sub{color:var(--soft);font-size:13px;margin-bottom:18px}
+.k{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.k div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
+.k b{display:block;font-size:28px;color:var(--gold)}.k span{font-size:12px;color:var(--soft)}
+.tabs{display:flex;gap:8px;margin:6px 0 12px}.tabs button{flex:1;background:var(--card);color:#dfe6ec;border:1px solid var(--line);border-radius:999px;padding:9px;font:inherit;font-size:14px}
+.tabs button.on{background:var(--gold);color:#1b1608;border-color:var(--gold);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 10px;color:#dfe6ec}
+.bars{display:flex;align-items:flex-end;gap:6px;height:110px}.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10px;color:var(--soft)}
+.bars i{display:block;width:100%;background:var(--gold);border-radius:5px 5px 0 0;min-height:2px}.bars em{font-style:normal;color:#eef2f5;font-size:11px;margin-bottom:3px}
+.row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.row .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;font-size:15px;background:#1d2730}
+.row .t{flex:1;min-width:0}.row .t b{display:block;font-size:14px}.row .t span{font-size:12px;color:var(--soft)}
+.row time{font-size:12px;color:var(--soft);white-space:nowrap}
+.pl{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.pl:first-child{border-top:0}.pl span{color:var(--soft)}
+.empty{color:var(--soft);font-size:14px;text-align:center;padding:16px 0}
+.btn{background:var(--gold);color:#1b1608;border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:700;width:100%}
+input{width:100%;background:#0e151a;border:1px solid var(--line);border-radius:12px;color:#fff;padding:12px;font:inherit;margin:8px 0;direction:ltr}
+.note{font-size:12px;color:var(--soft);line-height:1.5;margin-top:10px}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#46c46b;margin-left:6px;box-shadow:0 0 0 0 #46c46b;animation:p 2s infinite}@keyframes p{70%{box-shadow:0 0 0 7px transparent}}
+</style></head><body>
+<h1><svg viewBox="0 0 24 24" fill="none" stroke="#f6c544" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg>קו האש · ניהול</h1>
+<div class="sub" id="sub">טוען…</div>
+<div id="app"></div>
+<script>
+(()=>{const $=i=>document.getElementById(i),HK='fl-admin-hist',TK='fl-admin-topic';
+let topic=(location.hash.slice(1)||localStorage.getItem(TK)||'').trim(),tab='day',live=null;
+if(location.hash.length>1){localStorage.setItem(TK,topic);history.replaceState(null,'',location.pathname)}
+const load=()=>{try{return JSON.parse(localStorage.getItem(HK)||'{}')}catch{return{}}},keep=h=>{try{localStorage.setItem(HK,JSON.stringify(h))}catch{}};
+let H=load();
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const add=m=>{if(m.event!='message'||H[m.id])return false;H[m.id]={t:m.time,ti:m.title||'',m:m.message||'',p:m.priority||3};return true};
+const ago=t=>{const s=Date.now()/1000-t;if(s<60)return'עכשיו';if(s<3600)return`לפני ${s/60|0} דק׳`;if(s<86400)return`לפני ${s/3600|0} שע׳`;const d=new Date(t*1000);return d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})};
+const dayKey=t=>{const d=new Date(t*1000);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function draw(){
+ if(!topic){$('sub').textContent='צריך את קוד הניהול כדי להתחבר';$('app').innerHTML='<div class="card"><h2>כניסה</h2><input id="tp" placeholder="fireline-…" autocomplete="off"><button class="btn" id="ok">כניסה</button><div class="note">את הקוד קיבלת בצ׳אט. אפשר גם לפתוח את קישור הניהול המלא, והוא ייזכר בטלפון הזה.</div></div>';$('ok').onclick=()=>{topic=$('tp').value.trim();if(topic){localStorage.setItem(TK,topic);start()}};return}
+ const E=Object.values(H).sort((a,b)=>b.t-a.t),now=Date.now()/1000,lim=tab=='day'?now-86400:tab=='week'?now-7*86400:0;
+ const F=E.filter(e=>e.t>=lim),G=F.filter(e=>e.p>2),V=F.filter(e=>e.p<=2),names={};
+ for(const g of G){const n=g.ti.replace(/ התחיל משחק$/,'');names[n]=(names[n]||0)+1}
+ const modes={};for(const g of G){const m=(g.m.split(' · ')[0])||'';modes[m]=(modes[m]||0)+1}
+ const days=[];for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*864e5),k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();days.push({l:d.toLocaleDateString('he-IL',{weekday:'short'}),n:E.filter(e=>e.p>2&&dayKey(e.t)==k).length})}
+ const mx=Math.max(1,...days.map(d=>d.n));
+ $('sub').innerHTML=`<span class="live"></span>מתעדכן בזמן אמת · ${E.length?'האירוע האחרון '+ago(E[0].t):'עוד אין אירועים'}`;
+ $('app').innerHTML=`<div class="tabs">${[['day','24 שעות'],['week','שבוע'],['all','הכול']].map(([k,l])=>`<button data-k="${k}" class="${tab==k?'on':''}">${l}</button>`).join('')}</div>
+ <div class="k"><div><b>${V.length}</b><span>כניסות לדף</span></div><div><b>${G.length}</b><span>משחקים</span></div><div><b>${Object.keys(names).length}</b><span>שחקנים</span></div></div>
+ <div class="card"><h2>משחקים בשבוע האחרון</h2><div class="bars">${days.map(d=>`<div><em>${d.n||''}</em><i style="height:${d.n/mx*80}%"></i>${d.l}</div>`).join('')}</div></div>
+ <div class="card"><h2>מי שיחק</h2>${Object.entries(names).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<div class="pl"><b>${esc(n)}</b><span>${c} משחקים</span></div>`).join('')||'<div class="empty">עוד אין משחקים בטווח הזה</div>'}</div>
+ <div class="card"><h2>מצבים</h2>${Object.entries(modes).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<div class="pl"><b>${esc(n)}</b><span>${c}</span></div>`).join('')||'<div class="empty">—</div>'}</div>
+ <div class="card"><h2>פעילות אחרונה</h2>${F.slice(0,60).map(e=>`<div class="row"><div class="ic">${e.p>2?'🎮':'👀'}</div><div class="t"><b>${esc(e.ti)}</b><span>${esc(e.m)}</span></div><time>${ago(e.t)}</time></div>`).join('')||'<div class="empty">עוד אין פעילות</div>'}</div>
+ <div class="note">הנתונים נשמרים בטלפון הזה בכל פעם שהדף פתוח. השרת שומר הודעות רק כ־12 שעות, אז כדאי לפתוח את הדף לפחות פעם ביום כדי לא לפספס. <a href="#" id="out" style="color:var(--soft)">התנתקות</a></div>`;
+ for(const b of document.querySelectorAll('.tabs button'))b.onclick=()=>{tab=b.dataset.k;draw()};
+ $('out').onclick=e=>{e.preventDefault();localStorage.removeItem(TK);topic='';if(live)live.close();draw()}}
+async function start(){draw();try{const r=await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}/json?poll=1&since=all`);const t=await r.text();for(const l of t.split('\n'))if(l.trim())try{add(JSON.parse(l))}catch{}keep(H)}catch{$('sub').textContent='אין חיבור כרגע. מוצגים הנתונים השמורים.'}draw();
+ try{if(live)live.close();live=new EventSource(`https://ntfy.sh/${encodeURIComponent(topic)}/sse`);live.onmessage=e=>{try{if(add(JSON.parse(e.data))){keep(H);draw()}}catch{}}}catch{}}
+setInterval(()=>topic&&draw(),30000);start()})();
+</script></body></html>
