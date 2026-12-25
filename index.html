@@ -178,6 +178,7 @@ details p{margin:0 0 18px;color:var(--soft)}
  <details><summary>כמה חברים יכולים לשחק יחד?</summary><p>עד ארבעה אנשים בחדר. הם מתחלקים לכחול ולאדום, ובוטים משלימים את שאר המקומות.</p></details>
  <details><summary>המשחק נתקע או איטי. מה עושים?</summary><p>בהגדרות אפשר לבחור גרפיקה "מהירה". אם עדיין יש בעיה, כדאי לסגור לשוניות אחרות בדפדפן. המשחק גם מוריד את האיכות לבד כשהטלפון מתקשה.</p></details>
  <details><summary>איך מחזיקים את הטלפון?</summary><p>לרוחב. האגודל השמאלי מזיז את החייל, והימני גורר כדי להסתכל ולוחץ על הכפתורים.</p></details>
+ <p class="note" style="margin-top:16px">יש עוד שאלה? <a href="#help" onclick="document.getElementById('hb').click();return false" style="color:var(--y);font-weight:700">לשאול את העוזר של קו האש</a></p>
 </div></section>
 
 <style>
@@ -211,4 +212,5 @@ const R=[[0,'טוראי'],[300,'רב״ט'],[800,'סמל'],[1600,'סמל ראשו
 $('lad').innerHTML=R.map(([x,n],i)=>`<div class="rk"><svg viewBox="0 0 24 24">${Array.from({length:Math.min(4,i%5+1)},(_,k)=>`<path d="M5 ${15-k*4}l7-4 7 4"/>`).join('')}${i>=5?'<path class="s" d="M12 2l1.6 3.3 3.6.5-2.6 2.5.6 3.6L12 10.2 8.8 11.9l.6-3.6L6.8 5.8l3.6-.5z"/>':''}</svg><b>${n}</b><span>${x.toLocaleString('he')} נק״ן</span></div>`).join('');
 }
 </script>
+<script src="help.js" defer></script>
 </body></html>
